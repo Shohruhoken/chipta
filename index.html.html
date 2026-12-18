@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>O'zbekiston Temir Yo'llari — Elektron chipta</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #eef2f7;
+      color: #2c313a;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 14px 10px 28px;
+    }
+    .page-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      padding: 20px 16px 22px;
+    }
+    .uty-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .uty-logo {
+      width: 52px;
+      height: auto;
+      display: block;
+    }
+    .uty-title-wrap {
+      text-align: left;
+      line-height: 1.3;
+    }
+    .uty-title-main {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1f242d;
+      letter-spacing: 0.2px;
+    }
+    .uty-title-sub {
+      font-size: 13px;
+      font-weight: 400;
+      color: #3a414d;
+      letter-spacing: 0.2px;
+    }
+    .ticket-num-row {
+      text-align: center;
+      font-size: 14.5px;
+      margin-bottom: 18px;
+    }
+    .ticket-num-label {
+      color: #9aa3b2;
+      margin-right: 6px;
+    }
+    .ticket-num-val {
+      color: #2c313a;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+    .ticket-box {
+      border: 1px solid #dcdfe6;
+      border-radius: 12px;
+      padding: 18px 16px 16px;
+      margin-bottom: 20px;
+    }
+    .train-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .class-badge {
+      background: #dfba90;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      letter-spacing: 0.4px;
+    }
+    .train-num {
+      font-size: 16px;
+      font-weight: 700;
+      color: #262b34;
+      flex-shrink: 0;
+    }
+    .train-route {
+      font-size: 14px;
+      color: #9aa3b2;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .train-route .arrow {
+      font-size: 12px;
+      margin: 0 3px;
+    }
+    .schedule-dates {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #3a414d;
+      margin-bottom: 8px;
+    }
+    .schedule-times {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .time-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1f242d;
+      flex-shrink: 0;
+    }
+    .duration-line {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      margin: 0 10px;
+      color: #9aa3b2;
+      font-size: 13.5px;
+    }
+    .duration-line .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #b8c2d1;
+      flex-shrink: 0;
+    }
+    .duration-line .dots {
+      flex: 1;
+      border-bottom: 1.5px dotted #c5cedb;
+      margin: 0 6px;
+    }
+    .duration-line .arr {
+      font-size: 11px;
+      color: #b8c2d1;
+      flex-shrink: 0;
+      margin-left: -2px;
+    }
+    .schedule-stations {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #2c313a;
+      margin-bottom: 20px;
+    }
+    .divider {
+      height: 1px;
+      background: #f0f2f6;
+      margin: 14px 0;
+    }
+    .wagon-seat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 15px;
+      padding: 4px 0;
+    }
+    .muted-label {
+      color: #9aa3b2;
+      margin-right: 6px;
+    }
+    .strong-val {
+      font-weight: 700;
+      color: #1f242d;
+    }
+    .passenger-block {
+      padding: 8px 0 10px;
+    }
+    .passenger-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1f242d;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    .passenger-meta {
+      font-size: 15px;
+      color: #3a414d;
+    }
+    .price-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      padding-top: 8px;
+    }
+    .price-label {
+      font-size: 13px;
+      color: #9aa3b2;
+      text-align: right;
+      line-height: 1.3;
+    }
+    .price-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1f242d;
+    }
+    .ticket-status-valid {
+      background-color: #e6f3e6;
+      border-radius: 12px;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 42px;
+      margin-bottom: 20px;
+    }
+    .status-icon {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .status-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: #50ae55;
+      text-align: center;
+    }
+    .qr-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .qr-img {
+      width: 176px;
+      height: 176px;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .share-title {
+      font-size: 13.5px;
+      color: #9aa3b2;
+      letter-spacing: 0.6px;
+      margin-bottom: 14px;
+    }
+    .share-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .share-btn {
+      width: 72px;
+      height: 46px;
+      border-radius: 9px;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .share-btn:active { opacity: 0.75; }
+    .share-tg { background: #e8f2ff; color: #4776e6; }
+    .share-mail { background: #fff6de; color: #f4b731; }
+    .share-link { background: #e9f7f4; color: #00a88f; }
+    .copyright {
+      text-align: center;
+      font-size: 13px;
+      color: #6d7684;
+      margin-bottom: 18px;
+    }
+    .action-btn {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 8px;
+      background: #00b395;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      display: block;
+      margin-bottom: 12px;
+      transition: background 0.15s;
+    }
+    .action-btn:last-child {
+      margin-bottom: 0;
+    }
+    .action-btn:active {
+      background: #009c82;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(31, 36, 45, 0.9);
+      color: #fff;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="page-card">
+    <div class="uty-header">
+      <img class="uty-logo" src="data:image/png;base64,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" alt="UTY" />
+      <div class="uty-title-wrap">
+        <div class="uty-title-main">O'ZBEKISTON TEMIR YO'LLARI</div>
+        <div class="uty-title-sub">AKSIYADORLIK JAMIYATI</div>
+      </div>
+    </div>
+
+    <div class="ticket-num-row">
+      <span class="ticket-num-label">Elektron chipta:</span>
+      <span class="ticket-num-val">78765226449443</span>
+    </div>
+
+    <div class="ticket-box">
+      <div class="train-top">
+        <span class="class-badge">СИД</span>
+        <span class="train-num">716Ф</span>
+        <span class="train-route">ТОШКЕНТ-ШИМОЛИЙ <span class="arrow">→</span> ҚАРШИ</span>
+      </div>
+
+      <div class="schedule-dates">
+        <span>21 DEK, DUSH</span>
+        <span>21 DEK, DUSH</span>
+      </div>
+
+      <div class="schedule-times">
+        <span class="time-val">08:25</span>
+        <div class="duration-line">
+          <span class="dot"></span>
+          <span class="dots"></span>
+          <span>04:53</span>
+          <span class="dots"></span>
+          <span class="arr">▶</span>
+        </div>
+        <span class="time-val">13:18</span>
+      </div>
+
+      <div class="schedule-stations">
+        <span>ТОШКЕНТ-ШИМОЛИЙ</span>
+        <span>ҚАРШИ</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="wagon-seat-row">
+        <div><span class="muted-label">Vagon</span><span class="strong-val">07 - СИД</span></div>
+        <div><span class="muted-label">Joy</span><span class="strong-val">031</span></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="passenger-block">
+        <div class="passenger-name">SAIDNAZAROV SHOHRUH DILSHODOVICH</div>
+        <div class="passenger-meta">2004-09-03 - Erkak - AC25***75</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="price-row">
+        <div class="price-label">Chiptaning to'liq<br/>qiymati:</div>
+        <div class="price-val">246 550,00</div>
+      </div>
+    </div>
+
+    <div class="ticket-status-valid">
+      <div class="status-icon">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="28" stroke="#50ae55" stroke-width="4.5"/>
+          <path d="M20 33.5L28 41.5L44.5 24" stroke="#50ae55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="status-text">Chipta amal qiladi!</div>
+    </div>
+
+    <div class="qr-section">
+      <img class="qr-img" src="data:image/png;base64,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" alt="QR Code" />
+      <div class="share-title">ULANISH</div>
+
+      <div class="share-row">
+        <button class="share-btn share-tg" onclick="shareTg()" aria-label="Telegram">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+        <button class="share-btn share-mail" onclick="shareMail()" aria-label="Email">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+        </button>
+        <button class="share-btn share-link" onclick="copyLink()" aria-label="Nusxa olish">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="copyright">© 2015 - 2026 AO O'zbekiston Temir Yo'llari</div>
+
+    <button class="action-btn" onclick="showToast('Elektron chipta faol: 78765226449443')">E-check</button>
+    <button class="action-btn" onclick="window.close()">Yopish</button>
+  </div>
+
+  <div class="toast" id="toast">Havola nusxalandi</div>
+
+  <script>
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function() { t.classList.remove('show'); }, 2200);
+    }
+    function copyLink() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).then(function() {
+          showToast('Havola nusxalandi');
+        });
+      } else {
+        showToast('Havola nusxalandi');
+      }
+    }
+    function shareTg() {
+      window.open('https://t.me/share/url?url=' + encodeURIComponent(window.location.href), '_blank');
+    }
+    function shareMail() {
+      window.location.href = 'mailto:?subject=Elektron%20chipta%2078765226449443&body=' + encodeURIComponent(window.location.href);
+    }
+  </script>
+</body>
+</html>
